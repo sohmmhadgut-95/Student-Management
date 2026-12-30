@@ -1,0 +1,33 @@
+# Build artifacts and executables
+build/
+*.o
+*.d
+*.dSYM/
+student_mgmt
+student_mgmt0
+test_validation
+test_student
+test_storage
+*.out
+
+# Generated student data and backups
+students.dat
+students.dat.bak
+students.dat.legacy.bak
+*.dat
+*.dat.bak
+*.csv
+.smgmt_tmp_*
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
