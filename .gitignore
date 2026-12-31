@@ -5,9 +5,6 @@ build/
 *.dSYM/
 student_mgmt
 student_mgmt0
-test_validation
-test_student
-test_storage
 *.out
 
 # Generated student data and backups

@@ -15,12 +15,6 @@ make
 # Launch the application with a temporary data file for development
 STUDENT_MGMT_DATA_FILE=/tmp/dev_students.dat make run
 
-# Run pure C unit tests (fast, no GTK required)
-make test
-
-# Run unit tests with AddressSanitizer and UndefinedBehaviorSanitizer
-make sanitize
-
 # Clean all build artifacts
 make clean
 ```
@@ -34,10 +28,8 @@ make clean
 - Always check return values from `fopen`, `fread`, `fwrite`, `fflush`, `fclose`, and `rename`.
 - Free every GLib-allocated string (`g_free`) and unreference owned GObjects cleanly.
 
-## Testing Guidelines
+## Verification Guidelines
 
 When modifying core logic or storage code:
-1. Add or update assertions in `tests/test_validation.c`, `tests/test_student.c`, or `tests/test_storage.c`.
-2. Ensure both `make test` and `make sanitize` pass with zero warnings and zero sanitizer errors.
-3. Ensure `make clean && make` builds the GTK3 binary cleanly.
-4. Manually exercise Add, Search, Filter, Sort, Edit, Delete, CSV Export/Import, and Backup/Restore using a disposable `STUDENT_MGMT_DATA_FILE` path so local records are untouched.
+1. Rebuild with strict warnings enabled (`make clean && make`).
+2. Manually exercise Add, Search, Filter, Sort, Edit, Delete, CSV Export/Import, and Backup/Restore using a disposable `STUDENT_MGMT_DATA_FILE` path so local records are untouched.

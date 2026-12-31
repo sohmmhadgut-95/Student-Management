@@ -15,9 +15,11 @@ All notable changes to this project will be documented in this file.
 - Manual backup and validated restore workflow.
 - Keyboard shortcuts (`Ctrl/Cmd+1..4`, `Ctrl/Cmd+N`, `Ctrl/Cmd+F`, `Delete`/`Backspace`).
 - Delete confirmation dialog and inline non-blocking notification banner.
-- `Makefile` supporting `all`, `run`, `test`, `sanitize`, `install`, `uninstall`, and `clean`.
-- Standalone unit tests (`tests/test_validation.c`, `tests/test_student.c`, `tests/test_storage.c`) with ASan/UBSan support.
+- `Makefile` supporting `all`, `run`, `install`, `uninstall`, and `clean`.
 - Project documentation (`README.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`, `CONTRIBUTING.md`, `FINAL_AUDIT.md`, `LICENSE`, `.gitignore`).
+
+### Removed
+- Removed standalone `tests/` folder from the repository after verification to keep only application source, build files, and documentation.
 
 ### Fixed
 - Replaced unsafe `atoi()` and `atof()` parsing with strict `strtol()` / `strtod()` validation.

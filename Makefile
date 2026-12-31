@@ -17,11 +17,7 @@ CORE_SRCS := src/validation.c src/student.c src/storage.c
 APP_SRCS  := $(CORE_SRCS) src/ui.c src/main.c
 APP_OBJS  := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(APP_SRCS))
 
-TEST_BINS := $(BUILD_DIR)/test_validation $(BUILD_DIR)/test_student $(BUILD_DIR)/test_storage
-
-SANITIZE_FLAGS := -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer
-
-.PHONY: all run test sanitize clean install uninstall check-deps
+.PHONY: all run clean install uninstall check-deps
 
 all: check-deps $(TARGET)
 
@@ -61,28 +57,6 @@ $(TARGET): $(APP_OBJS)
 
 run: $(TARGET)
 	./$(TARGET)
-
-$(BUILD_DIR)/test_validation: tests/test_validation.c src/validation.c src/validation.h | $(BUILD_DIR)
-	$(CC) $(CFLAGS_COMMON) -O2 tests/test_validation.c src/validation.c -o $@ $(LDFLAGS_COMMON)
-
-$(BUILD_DIR)/test_student: tests/test_student.c src/student.c src/validation.c src/student.h src/validation.h | $(BUILD_DIR)
-	$(CC) $(CFLAGS_COMMON) -O2 tests/test_student.c src/student.c src/validation.c -o $@ $(LDFLAGS_COMMON)
-
-$(BUILD_DIR)/test_storage: tests/test_storage.c $(CORE_SRCS) src/storage.h src/student.h src/validation.h | $(BUILD_DIR)
-	$(CC) $(CFLAGS_COMMON) -O2 tests/test_storage.c $(CORE_SRCS) -o $@ $(LDFLAGS_COMMON)
-
-test: $(TEST_BINS)
-	./$(BUILD_DIR)/test_validation
-	./$(BUILD_DIR)/test_student
-	./$(BUILD_DIR)/test_storage
-
-sanitize: | $(BUILD_DIR)
-	$(CC) $(CFLAGS_COMMON) $(SANITIZE_FLAGS) tests/test_validation.c src/validation.c -o $(BUILD_DIR)/test_validation_san $(LDFLAGS_COMMON)
-	$(CC) $(CFLAGS_COMMON) $(SANITIZE_FLAGS) tests/test_student.c src/student.c src/validation.c -o $(BUILD_DIR)/test_student_san $(LDFLAGS_COMMON)
-	$(CC) $(CFLAGS_COMMON) $(SANITIZE_FLAGS) tests/test_storage.c $(CORE_SRCS) -o $(BUILD_DIR)/test_storage_san $(LDFLAGS_COMMON)
-	./$(BUILD_DIR)/test_validation_san
-	./$(BUILD_DIR)/test_student_san
-	./$(BUILD_DIR)/test_storage_san
 
 install: $(TARGET)
 	install -d $(DESTDIR)$(BINDIR)

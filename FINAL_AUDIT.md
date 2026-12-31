@@ -77,7 +77,7 @@ Refactored from a monolithic 248-line prototype (`student_mgmt0.c`) into cohesiv
 - `src/storage.h`, `src/storage.c`
 - `src/ui.h`, `src/ui.c`
 - `src/main.c`
-- `tests/test_validation.c`, `tests/test_student.c`, `tests/test_storage.c`
+- `tests/test_validation.c`, `tests/test_student.c`, `tests/test_storage.c` *(executed during verification, subsequently removed from the repository to keep only application and documentation files)*
 - `Makefile`
 - `.gitignore`
 - `LICENSE`

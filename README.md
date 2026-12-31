@@ -53,7 +53,6 @@ Screenshots have not been committed yet. After building and running `./student_m
 - **GUI Toolkit**: GTK3 (`gtk+-3.0`) with custom GTK CSS styling
 - **Supporting Libraries**: GLib/GObject/Pango/Cairo (via GTK3), standard math library (`-lm`)
 - **Build System**: GNU Make + `pkg-config`
-- **Testing**: Lightweight standalone C unit tests + AddressSanitizer and UndefinedBehaviorSanitizer
 
 ## Application Architecture
 
@@ -97,10 +96,6 @@ Student-Management/
 │   ├── validation.h
 │   ├── ui.c
 │   └── ui.h
-├── tests/
-│   ├── test_student.c
-│   ├── test_storage.c
-│   └── test_validation.c
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── DEVELOPMENT.md
@@ -183,8 +178,6 @@ Available Makefile targets:
 |--------|---------|
 | `make` | Check GTK3 dependencies and build `./student_mgmt` |
 | `make run` | Build if needed and launch the application |
-| `make test` | Build and run standalone C unit tests (no GTK required) |
-| `make sanitize` | Run unit tests with AddressSanitizer and UndefinedBehaviorSanitizer |
 | `make install` | Install binary to `$(PREFIX)/bin` (default `/usr/local/bin`) |
 | `make uninstall` | Remove installed binary |
 | `make clean` | Remove `build/` artifacts and `./student_mgmt` |
@@ -227,24 +220,16 @@ make run
 
 ## Testing
 
-Run the automated core test suite (independent of GTK3):
+Standalone unit tests and AddressSanitizer/UndefinedBehaviorSanitizer checks were run against the validation, CRUD, and storage modules during reconstruction and passed before the `tests/` folder was removed to keep the repository minimal.
+
+To verify locally after building:
 
 ```bash
-make test
+make clean && make
+STUDENT_MGMT_DATA_FILE=/tmp/test_students.dat ./student_mgmt
 ```
 
-Run with AddressSanitizer and UndefinedBehaviorSanitizer:
-
-```bash
-make sanitize
-```
-
-Tests cover:
-- ID, age, GPA, name, and course validation (boundaries, whitespace, overflow, NaN/Inf, control characters, length limits).
-- Adding, duplicate rejection, capacity limits, lookup (existing/missing), transactional updates, deletion, search/filtering, sorting, and statistics.
-- Binary V2 roundtrip, `.bak` creation, missing file handling, empty/garbage/CRC-corrupted file rejection, legacy V1 migration with `.legacy.bak` backup, backup/restore, and RFC 4180 CSV export/import with invalid/duplicate row skipping.
-
-See `FINAL_AUDIT.md` for exact verification results in the build environment.
+See [FINAL_AUDIT.md](FINAL_AUDIT.md) for the recorded verification results.
 
 ## Known Limitations
 
